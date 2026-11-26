@@ -1,0 +1,329 @@
+{
+  "name": "zovo-mcp-inspector",
+  "displayName": "MCP Config & Secret Inspector",
+  "description": "Open .mcp.json, mcp.json and claude_desktop_config.json in VS Code: server table, secret masking, leak detection and validation, locally.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/mcp-inspector-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/mcp-inspector-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/mcp-inspector-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cursor",
+    "claude-desktop",
+    "windsurf",
+    "secrets",
+    "security",
+    "config"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-mcp.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-mcp.viewer",
+        "displayName": "MCP Config & Secret Inspector",
+        "selector": [
+          {
+            "filenamePattern": ".mcp.json"
+          },
+          {
+            "filenamePattern": "mcp.json"
+          },
+          {
+            "filenamePattern": "claude_desktop_config.json"
+          },
+          {
+            "filenamePattern": "*.mcp.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoMcp.openWith",
+        "title": "Open in MCP Config & Secret Inspector",
+        "category": "MCP Config Inspector",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoMcp.openSample",
+        "title": "Open the Sample MCP Config File",
+        "category": "MCP Config Inspector"
+      },
+      {
+        "command": "zovoMcp.openWalkthrough",
+        "title": "Get Started",
+        "category": "MCP Config Inspector"
+      },
+      {
+        "command": "zovoMcp.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "MCP Config Inspector"
+      },
+      {
+        "command": "zovoMcp.supportDeveloper",
+        "title": "Support the developer",
+        "category": "MCP Config Inspector"
+      },
+      {
+        "command": "zovoMcp.auditSecurity",
+        "title": "Audit MCP configs for secrets and security risks (Pro, 1 free try)",
+        "category": "MCP Config Inspector"
+      },
+      {
+        "command": "zovoMcp.diffConfigs",
+        "title": "Compare two MCP configuration files (Pro, 1 free try)",
+        "category": "MCP Config Inspector"
+      },
+      {
+        "command": "zovoMcp.exportSanitized",
+        "title": "Export sanitized MCP config, Markdown docs and CSV (Pro, 1 free try)",
+        "category": "MCP Config Inspector"
+      },
+      {
+        "command": "zovoMcp.zovoPro.auditSecurity",
+        "title": "Zovo Pro: Audit MCP configs for secrets and security risks"
+      },
+      {
+        "command": "zovoMcp.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two MCP configuration files"
+      },
+      {
+        "command": "zovoMcp.zovoPro.exportSanitized",
+        "title": "Zovo Pro: Export sanitized MCP config, Markdown docs and CSV"
+      },
+      {
+        "command": "zovoMcp.zovoTitle.auditSecurity",
+        "title": "Zovo Pro: Audit MCP configs for secrets and security risks"
+      },
+      {
+        "command": "zovoMcp.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two MCP configuration files"
+      },
+      {
+        "command": "zovoMcp.zovoTitle.exportSanitized",
+        "title": "Zovo Pro: Export sanitized MCP config, Markdown docs and CSV"
+      },
+      {
+        "command": "zovoMcp.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMcp.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMcp.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMcp.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMcp.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMcp.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMcp.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoMcp.zovoTitle.auditSecurity",
+          "when": "activeCustomEditorId == 'zovo-mcp.viewer' && config.zovoMcp.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoMcp.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-mcp.viewer' && config.zovoMcp.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoMcp.zovoTitle.exportSanitized",
+          "when": "activeCustomEditorId == 'zovo-mcp.viewer' && config.zovoMcp.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoMcp.openWith",
+          "when": "resourceFilename =~ /^(\\.?mcp|claude_desktop_config|.*\\.mcp)\\.json$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoMcp.zovoPro.auditSecurity",
+          "when": "resourceFilename =~ /^(\\.?mcp|claude_desktop_config|.*\\.mcp)\\.json$/i && !explorerResourceIsFolder && config.zovoMcp.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoMcp.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(\\.?mcp|claude_desktop_config|.*\\.mcp)\\.json$/i && !explorerResourceIsFolder && config.zovoMcp.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoMcp.zovoPro.exportSanitized",
+          "when": "resourceFilename =~ /^(\\.?mcp|claude_desktop_config|.*\\.mcp)\\.json$/i && !explorerResourceIsFolder && config.zovoMcp.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoMcp.auditSecurity",
+          "when": "config.zovoMcp.showProTools"
+        },
+        {
+          "command": "zovoMcp.diffConfigs",
+          "when": "config.zovoMcp.showProTools"
+        },
+        {
+          "command": "zovoMcp.exportSanitized",
+          "when": "config.zovoMcp.showProTools"
+        },
+        {
+          "command": "zovoMcp.zovoPro.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoMcp.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoMcp.zovoPro.exportSanitized",
+          "when": "false"
+        },
+        {
+          "command": "zovoMcp.zovoTitle.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoMcp.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoMcp.zovoTitle.exportSanitized",
+          "when": "false"
+        },
+        {
+          "command": "zovoMcp.openWith",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MCP Config & Secret Inspector",
+      "properties": {
+        "zovoMcp.maxFileMB": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "Files up to this size open in the MCP Config & Secret Inspector."
+        },
+        "zovoMcp.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Rows shown on one page of the MCP server inventory table."
+        },
+        "zovoMcp.maskSecretsByDefault": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mask environment variable values and HTTP headers when an MCP configuration file opens."
+        },
+        "zovoMcp.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and sanitized export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoMcp.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a Marketplace rating after 2 MCP configuration files open without an error. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoMcp.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.mcpinsp.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoMcp.start",
+        "title": "Get started with the MCP Config & Secret Inspector",
+        "description": "Read .mcp.json, mcp.json and claude_desktop_config.json files, server tables, masked environment variables and security findings in VS Code, locally.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an MCP configuration file",
+            "description": "Click any .mcp.json, mcp.json or claude_desktop_config.json file in the Explorer to inspect servers, transports, masked secrets and validation findings.\n[Open the sample MCP config file](command:zovoMcp.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An MCP configuration file open in the inspector with server inventory table, masked environment variables and security validation findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoMcp.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

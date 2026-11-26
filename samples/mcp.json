@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@0.6.2",
+        "/Users/demo/workspace"
+      ],
+      "env": {
+        "LOG_LEVEL": "info"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_exampleToken0123456789abc"
+      }
+    },
+    "openai-tools": {
+      "command": "node",
+      "args": [
+        "./tools/openai-mcp.js"
+      ],
+      "env": {
+        "OPENAI_API_KEY": "sk-example0123456789abcdef",
+        "STRIPE_KEY": "rk_live_exampleKey012345678"
+      }
+    },
+    "analytics-remote": {
+      "type": "sse",
+      "url": "http://mcp.internal.example/sse",
+      "headers": {
+        "Authorization": "Bearer example_token_987654321"
+      }
+    },
+    "docs-secure": {
+      "type": "http",
+      "url": "https://docs-mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "${env:DOCS_MCP_TOKEN}"
+      }
+    }
+  }
+}
